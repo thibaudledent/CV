@@ -16,12 +16,15 @@ jobs:
         run: typst compile main-ats.typ cv-ats.pdf --font-path assets/fonts
       - name: Build preview image
         run: typst compile main.typ cv-preview.png --font-path assets/fonts --ppi 200
+      - name: Export content as JSON (for the website)
+        run: typst eval 'query(<cv>).first().value' --in export.typ --pretty > cv.json
       - uses: actions/upload-artifact@v4
         with:
           name: cv
           path: |
             cv.pdf
             cv-ats.pdf
+            cv.json
       - uses: softprops/action-gh-release@v1
         if: github.ref_type == 'tag'
         with:
@@ -33,19 +36,19 @@ jobs:
         if: github.ref_type == 'tag'
         uses: actions/checkout@v4
         with:
-          repository: thibaudledent/thibaudledent.github.io
+          repository: thibaudledent/ledent.dev
           ssh-key: ${{ secrets.SITE_DEPLOY_KEY }}
           path: website
 
       - name: Publish CV to website repo
         if: github.ref_type == 'tag'
         run: |
-          mkdir -p website/assets
-          cp cv.pdf website/assets/Thibaud-Ledent-CV.pdf
-          cp cv-preview.png website/assets/
+          mkdir -p website/public/cv website/src/data
+          cp cv.pdf website/public/cv/Thibaud-Ledent-CV.pdf
+          cp cv.json website/src/data/cv.json
           cd website
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/Thibaud-Ledent-CV.pdf assets/cv-preview.png
+          git add public/cv/Thibaud-Ledent-CV.pdf src/data/cv.json
           git diff --staged --quiet || git commit -m "Update CV (${{ github.ref_name }})"
           git push
