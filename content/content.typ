@@ -8,7 +8,7 @@
   name: "Thibaud Ledent",
   title: "Freelance Senior Software Engineer · Tech Lead",
   location: "Namur, Belgium",
-  email: "thibaudledent@gmail.com",
+  email: "thibaud@ledent.dev",
   links: (
     (label: "linkedin.com/in/thibaudledent", url: "https://www.linkedin.com/in/thibaudledent/"),
     (label: "github.com/thibaudledent", url: "https://github.com/thibaudledent"),
